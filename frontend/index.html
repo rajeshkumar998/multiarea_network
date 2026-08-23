@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Net // Multi-Area Network Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ======= TOP BAR ======= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div class="brand-text">
+        <span class="brand-name">CAMPUS<em>NET</em></span>
+        <span class="brand-sub">Multi&#8209;Area Network Simulator — LAN · MAN · WAN</span>
+      </div>
+    </div>
+    <div class="topbar-status" id="connStatus">
+      <span class="dot dot-pulse"></span> <span id="connStatusText">connecting…</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+
+    <!-- ======= LEFT SIDEBAR : TOOLBOX ======= -->
+    <aside class="sidebar">
+
+      <section class="panel">
+        <h2 class="panel-title">01 · Areas</h2>
+        <div id="areaLegend" class="area-legend"></div>
+        <form id="areaForm" class="stack-form">
+          <input type="text" id="areaName" placeholder="Area name (e.g. Library LAN)" required>
+          <select id="areaType">
+            <option value="LAN">LAN — department / building</option>
+            <option value="MAN">MAN — campus backbone</option>
+            <option value="WAN">WAN — remote location</option>
+          </select>
+          <button type="submit" class="btn btn-ghost">+ Add Area</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">02 · Devices</h2>
+        <form id="deviceForm" class="stack-form">
+          <input type="text" id="deviceName" placeholder="Device name" required>
+          <select id="deviceType">
+            <option>PC</option>
+            <option>Server</option>
+            <option>Switch</option>
+            <option>Router</option>
+            <option>Firewall</option>
+            <option>AccessPoint</option>
+            <option>CloudGateway</option>
+          </select>
+          <select id="deviceArea"></select>
+          <input type="text" id="deviceIp" placeholder="IP address (optional)">
+          <button type="submit" class="btn btn-ghost">+ Place Device</button>
+        </form>
+        <p class="hint">Drag devices on the canvas to reposition. Click two devices in sequence to link them.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">03 · Link Devices</h2>
+        <form id="linkForm" class="stack-form">
+          <select id="linkA"></select>
+          <select id="linkB"></select>
+          <select id="linkType">
+            <option>Ethernet</option>
+            <option>FiberOptic</option>
+            <option>Wireless</option>
+            <option>Satellite</option>
+            <option>LeasedLine</option>
+          </select>
+          <div class="row-2">
+            <input type="number" id="linkBandwidth" placeholder="Mbps" value="100" min="1">
+            <input type="number" id="linkLatency" placeholder="Latency ms" value="5" min="0" step="0.1">
+          </div>
+          <button type="submit" class="btn btn-ghost">+ Create Link</button>
+        </form>
+      </section>
+
+    </aside>
+
+    <!-- ======= CENTER : TOPOLOGY CANVAS ======= -->
+    <main class="canvas-wrap">
+      <div class="canvas-toolbar">
+        <div class="legend-chip"><span class="swatch" style="background:#2dd4bf"></span>LAN</div>
+        <div class="legend-chip"><span class="swatch" style="background:#f59e0b"></span>MAN</div>
+        <div class="legend-chip"><span class="swatch" style="background:#f43f5e"></span>WAN</div>
+        <div class="spacer"></div>
+        <button id="resetSelectionBtn" class="btn btn-tiny">Clear selection</button>
+        <button id="reloadBtn" class="btn btn-tiny">Reload topology</button>
+      </div>
+      <div class="canvas-scroll">
+        <svg id="topoSvg" width="1300" height="700"></svg>
+      </div>
+    </main>
+
+    <!-- ======= RIGHT : SIMULATION CONSOLE ======= -->
+    <aside class="console">
+      <section class="panel">
+        <h2 class="panel-title">04 · Simulate Traffic</h2>
+        <form id="simForm" class="stack-form">
+          <label class="micro-label">Source device</label>
+          <select id="simSource"></select>
+          <label class="micro-label">Destination device</label>
+          <select id="simDest"></select>
+          <label class="micro-label">Packet size (KB)</label>
+          <input type="number" id="simPacketSize" value="64" min="1">
+          <button type="submit" class="btn btn-primary">▶ Send Packet</button>
+        </form>
+      </section>
+
+      <section class="panel panel-grow">
+        <h2 class="panel-title">05 · Trace Console</h2>
+        <div id="terminal" class="terminal">
+          <div class="terminal-line terminal-boot">campus-net-sim v1.0 — ready.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">06 · History</h2>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </aside>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

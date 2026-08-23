@@ -1,0 +1,6 @@
+node_modules/
+backend/database/network.db
+backend/database/network.db-shm
+backend/database/network.db-wal
+*.log
+.DS_Store
