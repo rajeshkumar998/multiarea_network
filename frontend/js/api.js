@@ -2,7 +2,10 @@
  * Thin wrapper around the CampusNet backend REST API.
  * Change API_BASE if the backend runs on a different host/port.
  */
-const API_BASE = '/api';
+const API_BASE = window.CAMPUSNET_API_BASE ||
+  (window.location.hostname.endsWith('github.io')
+    ? 'http://localhost:5000/api'
+    : '/api');
 
 async function request(method, url, body) {
   const opts = { method, headers: { 'Content-Type': 'application/json' } };
